@@ -16,7 +16,6 @@ class AzureBlobService {
     constructor(
         connection_string: string
     ) {
-        console.log("INITIALIZING BLOB CLIENT", connection_string)
         this.blobServiceClient = BlobServiceClient.fromConnectionString(connection_string)
         this.containerClient = this.blobServiceClient.getContainerClient('prod');
     }
