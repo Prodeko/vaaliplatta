@@ -115,7 +115,8 @@ userInspectRouter.get(
             const rows = await searchUsers(searchTerm);
             return res.status(200).json({ rows });
         } catch (error) {
-            console.error('Keycloak user search failed', error);
+            // An axios error holds the request, with the client secret or the admin token in it.
+            console.error('Keycloak user search failed', axios.isAxiosError(error) ? `${error.code}: ${error.message}` : error);
             return res.status(500).json({ message: 'User search failed' });
         }
     })
