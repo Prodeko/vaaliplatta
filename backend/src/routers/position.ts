@@ -158,7 +158,7 @@ positionRouter.delete(
         }
     })
 
-positionRouter.delete('/:id', validateRouteParams(idRouteParamsSchema), async (req, res, next) => {
+positionRouter.delete('/:id', requireSuperUser, validateRouteParams(idRouteParamsSchema), async (req, res, next) => {
     const id = parseInt(req.params.id!);
 
     try {
