@@ -3,14 +3,14 @@ import { z, ZodError } from 'zod';
 
 import { StatusCodes } from 'http-status-codes';
 
-export function validateData(schema: z.ZodObject<any, any>) {
+export function validateData(schema: z.AnyZodObject) {
     return (req: Request, res: Response, next: NextFunction) => {
         try {
             schema.parse(req.body);
             next();
         } catch (error) {
             if (error instanceof ZodError) {
-                const errorMessages = error.errors.map((issue: any) => ({
+                const errorMessages = error.errors.map((issue) => ({
                     message: `${issue.path.join('.')} is ${issue.message}`,
                 }))
                 res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid request body', details: errorMessages });
@@ -21,14 +21,14 @@ export function validateData(schema: z.ZodObject<any, any>) {
     };
 }
 
-export function validateRouteParams(schema: z.ZodObject<any, any>) {
+export function validateRouteParams(schema: z.AnyZodObject) {
     return (req: Request, res: Response, next: NextFunction) => {
         try {
             schema.parse(req.params);
             next();
         } catch (error) {
             if (error instanceof ZodError) {
-                const errorMessages = error.errors.map((issue: any) => ({
+                const errorMessages = error.errors.map((issue) => ({
                     message: `${issue.path.join('.')} is ${issue.message}`,
                 }))
                 res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid route params', details: errorMessages });
@@ -39,14 +39,14 @@ export function validateRouteParams(schema: z.ZodObject<any, any>) {
     };
 }
 
-export function validateQueryParams(schema: z.ZodObject<any, any>) {
+export function validateQueryParams(schema: z.AnyZodObject) {
     return (req: Request, res: Response, next: NextFunction) => {
         try {
             schema.parse(req.query);
             next();
         } catch (error) {
             if (error instanceof ZodError) {
-                const errorMessages = error.errors.map((issue: any) => ({
+                const errorMessages = error.errors.map((issue) => ({
                     message: `${issue.path.join('.')} is ${issue.message}`,
                 }))
                 res.status(StatusCodes.BAD_REQUEST).json({ error: 'Invalid query params', details: errorMessages });

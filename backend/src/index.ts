@@ -1,4 +1,4 @@
-import type { Request, Response, Application } from 'express'
+import type { Application } from 'express'
 import express from 'express'
 import * as path from 'path'
 import { Pool } from 'pg'
@@ -58,13 +58,13 @@ async function migrateToLatest() {
 
   const { error, results } = await migrator.migrateToLatest()
 
-  results?.forEach((it) => {
+  for (const it of results ?? []) {
     if (it.status === 'Success') {
-      console.log(`migration "${it.migrationName}" was executed successfully`)
+      console.info(`migration "${it.migrationName}" was executed successfully`)
     } else if (it.status === 'Error') {
       console.error(`failed to execute migration "${it.migrationName}"`)
     }
-  })
+  }
 
   if (error) {
     console.error('failed to migrate')
@@ -116,5 +116,5 @@ app.use("/test", (req, res, next) => res.status(200).send("It works"))
 app.use(errorHandler);
 
 app.listen(port, () => {
-  console.log(`Now listening on http://localhost:${port}`)
+  console.info(`Now listening on http://localhost:${port}`)
 })

@@ -1,9 +1,8 @@
-import { NextFunction, Response, Router } from "express";
+import { Router } from "express";
 import { z } from 'zod';
 import { validateData, validateRouteParams } from "../middleware/validators";
 import { db } from "../database";
-import { jsonArrayFrom } from "kysely/helpers/postgres";
-import { AuthenticatedRequest, requireAuthenticated, requireSuperUser } from "../middleware/auth";
+import { AuthenticatedRequest, requireAuthenticated } from "../middleware/auth";
 
 const questionRouter = Router();
 

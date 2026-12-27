@@ -46,7 +46,7 @@ async function createToimarivisaTestData() {
         })))
         .execute()
 
-    console.log(`Created election ${election.id} with ${quizData.roolit.length} positions`)
+    console.info(`Created election ${election.id} with ${quizData.roolit.length} positions`)
 }
 
 createToimarivisaTestData()

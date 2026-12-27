@@ -13,10 +13,25 @@
         "suspicious": {
           "noConsoleLog": "warn",
           "noAssignInExpressions": "off"
+        },
+        "style": {
+          "noNonNullAssertion": "off"
         }
       },
-      "ignore": ["node_modules/**/*", ".next/**/*", ".pnpm-store/**/*"]
+      "ignore": ["node_modules/**/*", "dist/**/*", ".next/**/*", ".pnpm-store/**/*"]
     },
+    "overrides": [
+      {
+        "include": ["src/migrations/**/*"],
+        "linter": {
+          "rules": {
+            "suspicious": {
+              "noExplicitAny": "off"
+            }
+          }
+        }
+      }
+    ],
     "organizeImports": {
       "enabled": false
     },
