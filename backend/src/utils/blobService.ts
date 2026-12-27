@@ -1,9 +1,6 @@
 import {
-    BlobClient,
-    BlobDownloadResponseParsed,
     BlobServiceClient,
     BlockBlobClient,
-    BlockBlobUploadResponse,
     ContainerClient,
 } from "@azure/storage-blob";
 import path from "path";

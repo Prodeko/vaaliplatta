@@ -7,12 +7,12 @@ import { db } from "../database";
 export const adminRouter = Router();
 
 const createNewApplicationSchema = z.object({
-    "content": z.string(),
-    "applicant_name": z.string(),
-    "position_id": z.string(),
-    "profile_picture": z.string().nullable().optional(),
-    "applicant_id": z.string(),
-    "author_name": z.string(),
+    content: z.string(),
+    applicant_name: z.string(),
+    position_id: z.string(),
+    profile_picture: z.string().nullable().optional(),
+    applicant_id: z.string(),
+    author_name: z.string(),
 })
 
 type createNewApplicationType = z.infer<typeof createNewApplicationSchema>
@@ -23,7 +23,7 @@ adminRouter.post(
     async (req, res, next) => {
         const body: createNewApplicationType = req.body
 
-        const data = { ...body, "position_id": parseInt(body.position_id) }
+        const data = { ...body, position_id: parseInt(body.position_id) }
 
         try {
             const application = await createOrUpdateApplication(data)

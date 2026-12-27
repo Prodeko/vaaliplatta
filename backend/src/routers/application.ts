@@ -9,10 +9,10 @@ import { Application } from "db";
 export const applicationRouter = Router();
 
 export const createNewApplicationSchema = z.object({
-    "content": z.string(),
-    "applicant_name": z.string(),
-    "position_id": z.string(),
-    "profile_picture": z.string().nullable().optional(),
+    content: z.string(),
+    applicant_name: z.string(),
+    position_id: z.string(),
+    profile_picture: z.string().nullable().optional(),
 })
 
 type createNewApplicationType = z.infer<typeof createNewApplicationSchema>
@@ -28,7 +28,7 @@ applicationRouter.post(
         if (!applicant_id) return res.status(400).send("Applicant id missing from auth session")
 
         const author_name = `${req.session!.first_name} ${req.session!.last_name}`.trim() || null
-        const data = { ...body, "position_id": parseInt(body.position_id), applicant_id, author_name }
+        const data = { ...body, position_id: parseInt(body.position_id), applicant_id, author_name }
 
         try {
             const application = await createOrUpdateApplication(data)
@@ -66,16 +66,16 @@ export async function createOrUpdateApplication(data: Insertable<Application>) {
             .executeTakeFirst();
 
         return updatedApplication
-    } else {
-        // If no application exists, insert a new one
-        const newApplication = await db
-            .insertInto("application")
-            .values(data)
-            .returningAll()
-            .executeTakeFirst();
-
-        return newApplication
     }
+
+    // If no application exists, insert a new one
+    const newApplication = await db
+        .insertInto("application")
+        .values(data)
+        .returningAll()
+        .executeTakeFirst();
+
+    return newApplication
 }
 
 const idRouteParamsSchema = z.object({

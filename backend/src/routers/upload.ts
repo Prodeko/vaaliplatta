@@ -21,7 +21,7 @@ uploadRouter.post(
             Promise
                 .all(files.map(file => blobService.uploadBlob(file)))
                 .then(result => {
-                    console.log(result)
+                    console.info(result)
                     res.status(201).send(result)
                 })
                 .catch(error => {

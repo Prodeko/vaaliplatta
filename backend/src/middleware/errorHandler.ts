@@ -1,8 +1,8 @@
 import { config } from '../config'
 import { Request, Response, NextFunction } from 'express';
 
-function errorHandler(err: any, req: Request, res: Response, next: NextFunction) {
-    if (config.ENV === "DEV") console.log(err)
+function errorHandler(err: Error & { status?: number }, req: Request, res: Response, next: NextFunction) {
+    if (config.ENV === "DEV") console.info(err)
 
     const statusCode: number = err.status ?? 500;
 

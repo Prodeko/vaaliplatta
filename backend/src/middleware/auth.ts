@@ -28,7 +28,7 @@ export const authMiddleware = (req: AuthenticatedRequest, res: Response, next: N
         req.session = decoded
         return next();
     } catch (error) {
-        console.log(error)
+        console.info(error)
         return next();
     }
 };

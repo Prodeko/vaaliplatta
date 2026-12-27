@@ -3,8 +3,8 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 export enum LOG_LEVEL {
-    VERBOSE,
-    INFO,
+    VERBOSE = 0,
+    INFO = 1,
 }
 
 let log_level = LOG_LEVEL.INFO

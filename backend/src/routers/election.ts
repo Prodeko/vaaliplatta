@@ -39,26 +39,13 @@ electionRouter.get("/:id", validateRouteParams(idRouteParamsSchema), async (req:
         const user = req.session?.pk
         const isAdmin = req.session?.is_superuser === true;
 
-        let electionQuery;
+        let electionQuery = db.selectFrom("election")
+        if (!isAdmin) electionQuery = electionQuery.where("state", "=", "open")
+
         if (id === "newest") {
-            electionQuery = isAdmin
-                ? db
-                    .selectFrom("election")
-                    .orderBy("id", "desc")
-                    .limit(1)
-                : db
-                    .selectFrom("election")
-                    .where("state", "=", "open")
-                    .orderBy("id", "desc")
-                    .limit(1)
-        } else if (!isNaN(parseInt(id))) {
-            electionQuery = isAdmin
-                ? db
-                    .selectFrom("election")
-                    .where("id", "=", parseInt(id))
-                : db.selectFrom("election")
-                    .where("id", "=", parseInt(id))
-                    .where("state", "=", "open")
+            electionQuery = electionQuery.orderBy("id", "desc").limit(1)
+        } else if (!Number.isNaN(parseInt(id))) {
+            electionQuery = electionQuery.where("id", "=", parseInt(id))
         } else {
             return res.status(404).json("Invalid ID!")
         }

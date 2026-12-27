@@ -153,7 +153,7 @@ authRouter.get('/oauth2/callback', async (req, res) => {
         const accessToken = await client.getToken(options);
 
         const userinfo = await axios.get<KeycloakUserinfo>(
-            realmUrl + '/protocol/openid-connect/userinfo',
+            `${realmUrl}/protocol/openid-connect/userinfo`,
             { headers: { Authorization: `Bearer ${accessToken.token.access_token}` } })
             .then(r => r.data)
 
@@ -184,7 +184,7 @@ authRouter.post('/oauth2/logout', async (req, res) => {
     res.clearCookie("vaaliplatta_auth_token")
 
     if (!config.USE_MOCK_AUTHENTICATION) {
-        const logoutUrl = new URL(realmUrl + '/protocol/openid-connect/logout')
+        const logoutUrl = new URL(`${realmUrl}/protocol/openid-connect/logout`)
         logoutUrl.searchParams.set('client_id', config.KEYCLOAK_CLIENT_ID)
         logoutUrl.searchParams.set('post_logout_redirect_uri', config.FRONTEND_URL)
         return res.status(200).json({ message: "logged out successfully", logout_url: logoutUrl.toString() })

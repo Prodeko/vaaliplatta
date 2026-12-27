@@ -31,8 +31,8 @@ function p(input: string): string {
 function randrange(min: number, max: number): number {
     return Math.floor(Math.random() * (max - min) + min);
 }
-function randFromArray(array: Array<any>): any {
-    return array[Math.floor(Math.random() * array.length)];
+function randFromArray<T>(array: T[]): T {
+    return array[Math.floor(Math.random() * array.length)] as T;
 }
 function randCategory(): string {
     return randFromArray(["hallitus", "vastuutoimarit", "toimarit"])
@@ -172,7 +172,7 @@ async function createTestData(
     // For each election, create random positions
     const positionIds: number[] = []
     for (const election of electionIds) {
-        for (var i = 0; i < randrange(MIN_POSITIONS, MAX_POSITIONS); i += 1) {
+        for (let i = 0; i < randrange(MIN_POSITIONS, MAX_POSITIONS); i += 1) {
             const posId = await createRandomPosition(election)
             positionIds.push(posId)
         }
@@ -182,11 +182,11 @@ async function createTestData(
     const applications: Application[] = []
     const questions: Question[] = []
     for (const position of positionIds) {
-        for (var i = 0; i < randrange(MIN_APPLICATIONS, MAX_APPLICATIONS); i += 1) {
+        for (let i = 0; i < randrange(MIN_APPLICATIONS, MAX_APPLICATIONS); i += 1) {
             const application = await createRandomApplication(position)
             applications.push(application)
         }
-        for (var i = 0; i < randrange(MIN_QUESTIONS, MAX_QUESTIONS); i += 1) {
+        for (let i = 0; i < randrange(MIN_QUESTIONS, MAX_QUESTIONS); i += 1) {
             const question = await createRandomQuestion(position)
             questions.push(question)
         }
@@ -195,7 +195,7 @@ async function createTestData(
     // Create random answers to the questions
     const answerIds: number[] = []
     for (const question of questions) {
-        for (var i = 0; i < randrange(MIN_ANSWERS, MAX_ANSWERS); i += 1) {
+        for (let i = 0; i < randrange(MIN_ANSWERS, MAX_ANSWERS); i += 1) {
 
             const application = applications.find(a => a.position_id === question.position_id)
 
